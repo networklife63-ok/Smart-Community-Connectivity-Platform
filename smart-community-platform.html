@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Community Connectivity Platform</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#EEEDEB;--surface:#FAFAF8;--ink:#231F1C;--muted:#6B645D;--line:#D8D4CD;--accent:#B45309;--on:#fff;--good:#2F7D4F;--warn:#9A6200;--bad:#C0352B;--info:#2563A8;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--surface:#211E1B;--ink:#F0ECE6;--muted:#A59D93;--line:#3A352F;--accent:#F0A04B;--on:#1F1408;--good:#5CC48A;--warn:#E7B04A;--bad:#FF7468;--info:#6FA8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--surface:#211E1B;--ink:#F0ECE6;--muted:#A59D93;--line:#3A352F;--accent:#F0A04B;--on:#1F1408;--good:#5CC48A;--warn:#E7B04A;--bad:#FF7468;--info:#6FA8E8;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 48px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;line-height:1.12;margin:0}
+h1{font-size:clamp(32px,5.6vw,54px)}h2{font-size:26px;margin-bottom:12px}h3{font-size:18px;margin-bottom:4px}
+.intro{max-width:66ch;color:var(--muted);font-size:18px;margin:14px 0 24px}
+button,input,select,textarea{font:600 15px Figtree,sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:9px 12px}
+input,select,textarea{font-weight:400;width:100%}textarea{resize:vertical}
+button{cursor:pointer;border-color:var(--ink);width:auto}button.main{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}button.sm{padding:4px 10px;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1.5px solid var(--line)}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;border:1.5px solid var(--line);color:var(--muted)}
+.c-Announcement{color:var(--info);border-color:var(--info)}.c-Maintenance{color:var(--warn);border-color:var(--warn)}.c-Community{color:var(--good);border-color:var(--good)}.c-Safety{color:var(--bad);border-color:var(--bad)}
+.banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;color:#fff;font-weight:600}
+.banner.Info{background:var(--info)}.banner.Warning{background:#8A5700}.banner.Critical{background:var(--bad)}
+.banner button{background:#fff;color:#231F1C;border-color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0;border-bottom:1.5px solid var(--line)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--muted)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.badge{background:var(--bad);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px;margin-left:5px}
+.demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+#view{padding:16px}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meta,.muted{color:var(--muted);font-size:14px}
+.card p{margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.two,.three{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1.5px solid var(--line);border-radius:10px;margin-bottom:16px}
+.stats div{padding:10px 12px;border-left:1.5px solid var(--line)}.stats div:first-child{border-left:0}
+.stats b{display:block;font:700 24px/1.1 "Bricolage Grotesque",sans-serif}.stats span{font-size:13px;color:var(--muted)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(odd){border-left:0}.stats div:nth-child(n+3){border-top:1.5px solid var(--line)}}
+label.f{display:block;font-size:14px;color:var(--muted);margin:8px 0 3px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
+.dow{font-size:12px;color:var(--muted);text-align:center}
+.day{padding:8px 0;text-align:center;border:1.5px solid var(--line);position:relative;background:var(--surface)}
+.day.today{border-color:var(--accent)}.day.sel{background:var(--accent);color:var(--on)}
+.day i{position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent)}.day.sel i{background:var(--on)}
+.msgs{display:grid;grid-template-columns:200px 1fr;gap:14px}
+@media(max-width:700px){.msgs{grid-template-columns:1fr}}
+.contact{display:block;width:100%;text-align:left;margin-bottom:6px;border-color:var(--line)}.contact[aria-current=true]{border-color:var(--accent);background:var(--bg)}
+.thread{height:260px;overflow-y:auto;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);margin-bottom:8px}
+.bub{max-width:80%;padding:6px 10px;border-radius:12px;margin:0 0 6px;background:var(--surface);border:1px solid var(--line)}.bub.me{margin-left:auto;background:var(--accent);color:var(--on);border-color:var(--accent)}
+.toast{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;max-width:320px;z-index:5;font-weight:600}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+section.ov{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:900px){section.ov{grid-template-columns:1fr}}
+ol.steps{margin:0;padding-left:22px}ol.steps li{margin-bottom:10px;padding-left:4px}
+dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:2px 0 0;color:var(--muted)}
+footer{margin-top:36px;font-size:14px;color:var(--muted);max-width:80ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Smart Community Connectivity Platform</h1>
+<p class="intro">One place for a community to stay connected. Residents get announcements, events, emergency alerts and private messages. Administrators manage it all from a dashboard. This is a working prototype: create an account or use a demo login below.</p>
+
+<div class="app" id="app"></div>
+
+<section class="ov">
+<div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Residents sign up and log in securely. Administrators have extra permissions.</li>
+<li>Admins publish announcements and events, which appear in every resident’s feed and calendar.</li>
+<li>In an emergency, an admin sends an alert that appears as a banner for everyone and is tracked until acknowledged.</li>
+<li>Residents message each other privately without sharing phone numbers.</li>
+<li>Push notifications make sure urgent news reaches people even when the page is closed.</li>
+</ol>
+</div>
+<div>
+<h2>Technology options</h2>
+<dl>
+<dt>Front end</dt><dd>React or plain HTML, CSS and JavaScript. This prototype uses plain JavaScript.</dd>
+<dt>Back end</dt><dd>Node.js or Django for accounts, permissions and APIs.</dd>
+<dt>Database</dt><dd>MySQL or MongoDB for users, posts, events, alerts and messages.</dd>
+<dt>Notifications</dt><dd>Firebase Cloud Messaging for push alerts, as an optional extra.</dd>
+</dl>
+</div>
+</section>
+<footer>This is a browser prototype. Accounts, posts and messages live only in this page and reset when you reload. Passwords are hashed with SHA-256 here to demonstrate the idea, but a real system needs a server with salted password hashing, server-side permission checks and HTTPS. Other residents and their replies are simulated, and no real notifications are sent.</footer>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function hash(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('community:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of 'community:'+t)h=(h*31+c.charCodeAt(0))|0;return String(h)}}
+const MIN=60000,DAY=864e5,now=Date.now(),pick=a=>a[Math.floor(Math.random()*a.length)],pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=ymd(new Date());
+const ago=t=>{const m=Math.round((Date.now()-t)/MIN);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const CATS=['Announcement','Maintenance','Community','Safety'];
+const U=[['admin','Admin Team','Office','admin'],['amina','Amina Yusuf','Unit 12','resident'],['tom','Tom Becker','Unit 4','resident'],['priya','Priya Nair','Unit 9','resident'],['okafor','Mr. Okafor','Unit 21','resident'],['lucia','Lucia Romero','Unit 15','resident'],['sam','Sam Chen','Unit 7','resident']];
+const DB={users:U.map(([id,name,unit,role])=>({id,name,unit,role,h:''})),threads:{},unread:{},alerts:[],
+posts:[{id:1,title:'Water shut-off on Thursday',body:'Water will be off in Building A from 9:00 to 13:00 for pipe maintenance. Please store water in advance.',cat:'Maintenance',by:'Admin Team',ts:now-3*60*MIN,pinned:true,acks:['tom']},
+{id:2,title:'Community garden day',body:'Join us this weekend to plant winter vegetables. Tools and refreshments provided.',cat:'Community',by:'Admin Team',ts:now-26*60*MIN,pinned:false,acks:[]},
+{id:3,title:'New visitor parking rules',body:'Visitor parking is now limited to 48 hours. Register guests at the office to avoid fines.',cat:'Announcement',by:'Admin Team',ts:now-2*DAY,pinned:false,acks:['priya','sam']},
+{id:4,title:'Keep entrances clear',body:'Please do not leave bikes or bags in stairwells. It blocks emergency exits.',cat:'Safety',by:'Admin Team',ts:now-4*DAY,pinned:false,acks:[]}],
+events:[{id:1,title:'Courtyard clean-up',date:ymd(new Date(now+2*DAY)),time:'10:00',place:'Courtyard',going:['tom','lucia']},{id:2,title:'Residents’ meeting',date:ymd(new Date(now+5*DAY)),time:'19:00',place:'Clubhouse',going:['priya']},{id:3,title:'Family movie night',date:ymd(new Date(now+9*DAY)),time:'18:30',place:'Clubhouse',going:[]},{id:4,title:'Fire safety drill',date:ymd(new Date(now+14*DAY)),time:'11:00',place:'Main lobby',going:['sam']}]};
+DB.alerts.push({id:1,level:'Info',msg:'The earlier power flicker has been fixed. Thank you for your patience.',ts:now-5*DAY,by:'Admin Team',acks:['tom','priya','amina'],active:false});
+let me=null,tab='news',cat='All',q='',sel=null,month=new Date(),cur='tom',fails=0,lockUntil=0,uid=10,toastT;
+const th=()=>DB.threads[me.id]??={};const ub=()=>DB.unread[me.id]??={};
+const bots=()=>DB.users.filter(u=>u.role==='resident'&&u.id!==me?.id);
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4000)}
+
+function authView(mode){$('#app').innerHTML=`<div class="top"><h3>Maple Court Community</h3><span class="muted">Please log in to continue</span></div><div id="view"><div class="two"><div>
+<div class="row" style="margin-bottom:8px"><button class="${mode==='in'?'main':''}" data-act="mode" data-m="in">Log in</button><button class="${mode==='up'?'main':''}" data-act="mode" data-m="up">Sign up</button></div>
+${mode==='up'?'<label class="f" for="nm">Full name</label><input id="nm" autocomplete="name"><label class="f" for="un">Flat or unit</label><input id="unit" placeholder="Unit 5">':''}
+<label class="f" for="u">Username</label><input id="u" autocomplete="username"><label class="f" for="p">Password${mode==='up'?' (8+ characters with a number)':''}</label><input id="p" type="password" autocomplete="${mode==='up'?'new-password':'current-password'}">
+<div class="err" id="err" role="alert"></div><button class="main" data-act="${mode==='in'?'login':'signup'}">${mode==='in'?'Log in':'Create account'}</button></div>
+<div class="card"><h3>Try the demo</h3><p class="muted">Log in as a resident to read the feed, RSVP and message neighbours. Log in as the admin to publish content and send emergency alerts.</p>
+<div class="row"><button data-act="demo" data-u="amina" data-p="resident123">Demo resident</button><button data-act="demo" data-u="admin" data-p="admin123">Demo admin</button></div></div></div></div>`}
+
+function shell(){const act=DB.alerts.find(a=>a.active),n=Object.values(ub()).reduce((a,b)=>a+b,0);
+$('#app').innerHTML=`<div class="top"><div><h3>Maple Court Community</h3></div><div class="row"><span>${esc(me.name)}</span><span class="chip">${me.role==='admin'?'Administrator':'Resident'}</span><button class="sm" data-act="logout">Log out</button></div></div>
+${act?`<div class="banner ${act.level}" role="alert"><span>Emergency alert (${act.level}): ${esc(act.msg)}</span>${act.acks.includes(me.id)?'<span>Acknowledged</span>':'<button class="sm" data-act="alertack" data-id="'+act.id+'">I’ve seen this</button>'}</div>`:''}
+<div class="tabs" role="tablist">${[['news','News'],['events','Events'],['msgs','Messages'],['alerts','Alerts'],['admin','Admin']].filter(t=>t[0]!=='admin'||me.role==='admin').map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="tab" data-t="${k}">${l}${k==='msgs'&&n?'<span class="badge">'+n+'</span>':''}</button>`).join('')}</div>
+<div class="demo">Demo: <button class="sm" data-act="simalert">Simulate an emergency alert</button><button class="sm" data-act="simpost">Simulate a new announcement</button></div><div id="view"></div>`;view()}
+
+function view(){const v=$('#view');v.innerHTML=({news,events,msgs,alerts,admin})[tab]();if(tab==='msgs'){const t=$('.thread');if(t)t.scrollTop=1e6}}
+function news(){let L=DB.posts.filter(p=>(cat==='All'||p.cat===cat)&&(p.title+p.body).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.pinned-a.pinned||b.ts-a.ts);
+return `<div class="row" style="margin-bottom:12px"><input id="q" placeholder="Search announcements" value="${esc(q)}" aria-label="Search" style="max-width:260px">${['All',...CATS].map(c=>`<button class="sm ${cat===c?'main':''}" data-act="cat" data-c="${c}">${c}</button>`).join('')}</div>`+
+(L.length?L.map(p=>`<article class="card"><div class="row"><span class="chip c-${p.cat}">${p.cat}</span>${p.pinned?'<span class="chip">Pinned</span>':''}</div><h3 style="margin-top:6px">${esc(p.title)}</h3><p>${esc(p.body)}</p><div class="meta">${esc(p.by)} · ${ago(p.ts)}</div><div class="row" style="margin-top:8px"><button class="sm" data-act="ack" data-id="${p.id}">${p.acks.includes(me.id)?'Noted ✓':'Got it'} (${p.acks.length})</button>${me.role==='admin'?`<button class="sm" data-act="pin" data-id="${p.id}">${p.pinned?'Unpin':'Pin'}</button><button class="sm" data-act="delpost" data-id="${p.id}">Delete</button>`:''}</div></article>`).join(''):'<p class="muted">No announcements match.</p>')}
+
+function events(){const y=month.getFullYear(),m=month.getMonth(),st=(new Date(y,m,1).getDay()+6)%7,dn=new Date(y,m+1,0).getDate();
+let g=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<div class="dow">'+d+'</div>').join('')+'<div></div>'.repeat(st);
+for(let d=1;d<=dn;d++){const k=y+'-'+pad(m+1)+'-'+pad(d),has=DB.events.some(e=>e.date===k);g+=`<button class="day${k===today?' today':''}${k===sel?' sel':''}" data-act="day" data-k="${k}" aria-label="${k}${has?', has events':''}">${d}${has?'<i></i>':''}</button>`}
+const L=DB.events.filter(e=>sel?e.date===sel:e.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+return `<div class="two"><div><div class="row" style="justify-content:space-between"><button class="sm" data-act="mon" data-d="-1">Previous</button><b>${month.toLocaleDateString([],{month:'long',year:'numeric'})}</b><button class="sm" data-act="mon" data-d="1">Next</button></div><div class="cal">${g}</div>${sel?'<button class="sm" data-act="day" data-k="">Show all upcoming</button>':''}</div>
+<div><h3>${sel?'Events on '+sel:'Upcoming events'}</h3>${L.length?L.map(e=>`<div class="card"><b>${esc(e.title)}</b><div class="meta">${e.date} at ${e.time} · ${esc(e.place)}</div><div class="row" style="margin-top:8px"><button class="sm ${e.going.includes(me.id)?'main':''}" data-act="rsvp" data-id="${e.id}">${e.going.includes(me.id)?'Going ✓':'RSVP'}</button><span class="meta">${e.going.length} going</span>${me.role==='admin'?`<button class="sm" data-act="delev" data-id="${e.id}">Delete</button>`:''}</div></div>`).join(''):'<p class="muted">No events.</p>'}</div></div>`}
+
+function msgs(){const C=DB.users.filter(u=>u.id!==me.id),T=th()[cur]||[];
+return `<div class="msgs"><div>${C.map(u=>`<button class="contact" data-act="open" data-id="${u.id}" aria-current="${u.id===cur}">${esc(u.name)}${ub()[u.id]?'<span class="badge">'+ub()[u.id]+'</span>':''}<div class="meta" style="font-weight:400">${esc(u.unit)}</div></button>`).join('')}</div>
+<div><h3>${esc(DB.users.find(u=>u.id===cur).name)}</h3><div class="muted" style="margin-bottom:6px">Private conversation. Only you two can see it.</div><div class="thread" aria-live="polite">${T.length?T.map(x=>`<div class="bub ${x.me?'me':''}">${esc(x.t)}</div>`).join(''):'<span class="muted">No messages yet. Say hello.</span>'}</div>
+<div class="row"><input id="mt" placeholder="Write a message" aria-label="Message" style="flex:1"><button class="main" data-act="send">Send</button></div></div></div>`}
+
+function alerts(){const A=DB.alerts,R=bots().length;
+return (me.role==='admin'?'<p class="muted">Send new alerts from the Admin tab.</p>':'')+(A.length?A.map(a=>`<div class="card"><div class="row"><span class="chip" style="color:var(--${a.level==='Critical'?'bad':a.level==='Warning'?'warn':'info'})">${a.level}</span>${a.active?'<span class="chip" style="color:var(--bad)">Active</span>':'<span class="chip">Resolved</span>'}</div><p><b>${esc(a.msg)}</b></p><div class="meta">${esc(a.by)} · ${ago(a.ts)} · acknowledged by ${a.acks.length} of ${R+1}</div>${a.active?`<div class="row" style="margin-top:8px">${a.acks.includes(me.id)?'':'<button class="sm main" data-act="alertack" data-id="'+a.id+'">I’ve seen this</button>'}${me.role==='admin'?'<button class="sm" data-act="resolve" data-id="'+a.id+'">Mark resolved</button>':''}</div>`:''}</div>`).join(''):'<p class="muted">No alerts.</p>')}
+
+function admin(){const R=DB.users.filter(u=>u.role==='resident'),a=DB.alerts.find(a=>a.active)||DB.alerts[0];
+const rate=a?Math.round(100*a.acks.length/(bots().length+1)):0;
+return `<div class="stats"><div><b>${R.length}</b><span>Residents</span></div><div><b>${DB.posts.length}</b><span>Posts</span></div><div><b>${DB.events.filter(e=>e.date>=today).length}</b><span>Upcoming events</span></div><div><b>${DB.alerts.filter(a=>a.active).length}</b><span>Active alerts</span></div><div><b>${rate}%</b><span>Latest alert acknowledged</span></div></div>
+<div class="three"><div class="card"><h3>Post announcement</h3><label class="f" for="pt">Title</label><input id="pt"><label class="f" for="pb">Message</label><textarea id="pb" rows="3"></textarea><label class="f" for="pc">Category</label><select id="pc">${CATS.map(c=>'<option>'+c+'</option>').join('')}</select><label class="f"><input type="checkbox" id="pp" style="width:auto"> Pin to top</label><button class="main" data-act="newpost" style="margin-top:8px">Publish</button></div>
+<div class="card"><h3>Create event</h3><label class="f" for="et">Title</label><input id="et"><label class="f" for="ed">Date</label><input id="ed" type="date" value="${today}"><label class="f" for="eh">Time</label><input id="eh" type="time" value="18:00"><label class="f" for="ep">Place</label><input id="ep"><button class="main" data-act="newev" style="margin-top:8px">Add event</button></div>
+<div class="card"><h3>Emergency alert</h3><label class="f" for="al">Level</label><select id="al"><option>Info</option><option>Warning</option><option selected>Critical</option></select><label class="f" for="am">Message</label><textarea id="am" rows="3"></textarea><button class="danger" data-act="newalert" style="margin-top:8px">Send to all residents</button></div></div>
+<h3 style="margin-top:8px">Residents</h3><table><thead><tr><th>Name</th><th>Unit</th><th>Username</th></tr></thead><tbody>${R.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.unit)}</td><td>${esc(u.id)}</td></tr>`).join('')}</tbody></table>`}
+
+function createAlert(level,msg,by){const a={id:uid++,level,msg,ts:Date.now(),by,acks:[],active:true};DB.alerts.forEach(x=>x.active=false);DB.alerts.unshift(a);
+bots().forEach(u=>setTimeout(()=>{if(!a.acks.includes(u.id)){a.acks.push(u.id);if(me&&$('#view')&&(tab==='alerts'||tab==='admin'))view()}},1200+Math.random()*7000));return a}
+function reply(id){const u=DB.users.find(x=>x.id===id);setTimeout(()=>{if(!me)return;const t=pick(['Thanks for the message! I’ll get back to you shortly.','Sounds good to me.','Great idea. See you at the next event.','Let me check and let you know.']);(th()[id]??=[]).push({t,me:false});if(!(tab==='msgs'&&cur===id)){ub()[id]=(ub()[id]||0)+1;toast('New message from '+u.name)}shell()},1500)}
+
+async function doLogin(un,pw){if(Date.now()<lockUntil){return 'Too many attempts. Try again in '+Math.ceil((lockUntil-Date.now())/1000)+' seconds.'}
+const u=DB.users.find(x=>x.id===un.trim().toLowerCase());if(u&&u.h===await hash(pw)){me=u;fails=0;tab='news';shell();return ''}
+if(++fails>=3){lockUntil=Date.now()+10000;fails=0;return 'Too many attempts. Locked for 10 seconds.'}return 'Wrong username or password.'}
+async function doSignup(){const nm=$('#nm').value.trim(),un=$('#u').value.trim().toLowerCase(),pw=$('#p').value,unit=$('#unit').value.trim()||'Unit ?';
+if(!nm)return 'Please enter your name.';if(!/^[a-z0-9_]{3,}$/.test(un))return 'Username needs 3 or more letters, numbers or underscores.';if(DB.users.some(x=>x.id===un))return 'That username is taken.';
+if(pw.length<8||!/\d/.test(pw))return 'Password needs 8 or more characters including a number.';
+const u={id:un,name:nm,unit,role:'resident',h:await hash(pw)};DB.users.push(u);me=u;tab='news';shell();toast('Welcome, '+nm+'! Your account is ready.');return ''}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=+b.dataset.id,g=x=>$(x)?.value.trim();
+const upd=()=>shell();
+if(a==='mode')authView(b.dataset.m);
+else if(a==='login'){$('#err').textContent=await doLogin($('#u').value,$('#p').value)}
+else if(a==='signup'){$('#err').textContent=await doSignup()}
+else if(a==='demo'){const r=await doLogin(b.dataset.u,b.dataset.p);if(r)toast(r)}
+else if(a==='logout'){me=null;authView('in')}
+else if(a==='tab'){tab=b.dataset.t;if(tab==='msgs')ub()[cur]=0;upd()}
+else if(a==='cat'){cat=b.dataset.c;view()}
+else if(a==='ack'){const p=DB.posts.find(p=>p.id===id),i=p.acks.indexOf(me.id);i<0?p.acks.push(me.id):p.acks.splice(i,1);view()}
+else if(a==='pin'){const p=DB.posts.find(p=>p.id===id);p.pinned=!p.pinned;view()}
+else if(a==='delpost'){DB.posts=DB.posts.filter(p=>p.id!==id);view()}
+else if(a==='rsvp'){const ev=DB.events.find(x=>x.id===id),i=ev.going.indexOf(me.id);i<0?ev.going.push(me.id):ev.going.splice(i,1);view()}
+else if(a==='delev'){DB.events=DB.events.filter(x=>x.id!==id);view()}
+else if(a==='day'){sel=b.dataset.k&&b.dataset.k!==sel?b.dataset.k:null;view()}
+else if(a==='mon'){month=new Date(month.getFullYear(),month.getMonth()+ +b.dataset.d,1);view()}
+else if(a==='open'){cur=b.dataset.id;ub()[cur]=0;shell()}
+else if(a==='send'){const t=g('#mt');if(!t)return;(th()[cur]??=[]).push({t,me:true});reply(cur);view()}
+else if(a==='alertack'){const x=DB.alerts.find(x=>x.id===id);if(!x.acks.includes(me.id))x.acks.push(me.id);upd()}
+else if(a==='resolve'){DB.alerts.find(x=>x.id===id).active=false;upd()}
+else if(a==='simalert'){const x=createAlert(pick(['Warning','Critical']),pick(['Gas smell reported near Building B. Please stay outside until further notice.','Severe storm warning. Move vehicles from the lower car park.','Fire alarm triggered in Building C. Evacuate and gather at the courtyard.']),'Admin Team');toast('Emergency alert received: '+x.level);upd()}
+else if(a==='simpost'){DB.posts.unshift({id:uid++,title:pick(['Bin collection moved to Friday','Lift B back in service','Welcome new neighbours in Unit 18']),body:'Posted by the community office. See the office board for details.',cat:pick(CATS),by:'Admin Team',ts:Date.now(),pinned:false,acks:[]});toast('New announcement posted');tab='news';upd()}
+else if(a==='newpost'){if(me.role!=='admin')return;const t=g('#pt'),m=g('#pb');if(!t||!m){toast('Add a title and a message.');return}DB.posts.unshift({id:uid++,title:t,body:m,cat:$('#pc').value,by:me.name,ts:Date.now(),pinned:$('#pp').checked,acks:[]});toast('Announcement published to all residents');tab='news';upd()}
+else if(a==='newev'){if(me.role!=='admin')return;const t=g('#et'),d=g('#ed');if(!t||!d){toast('Add a title and a date.');return}DB.events.push({id:uid++,title:t,date:d,time:g('#eh')||'18:00',place:g('#ep')||'TBC',going:[]});toast('Event added to the calendar');tab='events';upd()}
+else if(a==='newalert'){if(me.role!=='admin')return;const m=g('#am');if(!m){toast('Write the alert message.');return}createAlert($('#al').value,m,me.name);toast('Alert sent to '+bots().length+' residents (simulated push notification)');tab='alerts';upd()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;const p=e.target.selectionStart;view();const n=$('#q');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('keydown',async e=>{if(e.key!=='Enter')return;if(e.target.id==='mt')$('[data-act=send]').click();else if(e.target.id==='u'||e.target.id==='p')$('[data-act=login],[data-act=signup]').click()});
+(async()=>{const pw={admin:'admin123',amina:'resident123'};for(const u of DB.users)u.h=await hash(pw[u.id]||'neighbour'+u.id);
+DB.threads.amina={tom:[{t:'Hi Amina, are you joining the clean-up on Saturday?',me:false}]};DB.unread.amina={tom:1};authView('in')})();
+</script>
+</body>
+</html>
